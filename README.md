@@ -14,7 +14,7 @@ my homelab.
 | `pipeline_tools_build_deploy.groovy` | Builds UPX, GoReleaser and Trivy from source (x86-64-v3, PGO) and installs them on the agent | `ryzen9` |
 | `pipeline_navidrome_build_deploy.groovy` | Builds Navidrome from `master` and copies the binary to the router | `ryzen9` |
 | `pipeline_feishin_build_deploy.groovy` | Builds Feishin installers for Linux and Windows and publishes them to a web server, keeping the last five builds | `ryzen9` |
-| `pipeline_jenkins_plugins_update.groovy` | Pauses other jobs, waits for running builds, installs plugin updates and safe-restarts Jenkins | `ALDERLAKE` |
+| `pipeline_jenkins_plugins_update.groovy` | Pauses other jobs, waits for running builds, installs plugin updates and safe-restarts Jenkins when it installed any | `ALDERLAKE` |
 
 ## Requirements
 
