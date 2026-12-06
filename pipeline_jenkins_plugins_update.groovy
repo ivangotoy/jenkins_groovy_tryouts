@@ -6,10 +6,12 @@ import java.util.concurrent.TimeUnit
 import jenkins.model.Jenkins
 import jenkins.model.ParameterizedJobMixIn.ParameterizedJob
 
+// Only jobs that support disabling: setDisabled() throws on the others, and a
+// throw here would lose the list of jobs already paused, leaving them disabled.
 @NonCPS
 List<String> disableOtherJobs(String self) {
     Jenkins.get().getAllItems(ParameterizedJob)
-        .findAll { it.fullName != self && !it.disabled }
+        .findAll { it.fullName != self && !it.disabled && it.supportsMakeDisabled() }
         .collect { job ->
             job.disabled = true
             job.fullName
