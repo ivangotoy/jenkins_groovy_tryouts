@@ -58,6 +58,11 @@ fail=0
 for v in victim victim2 victim3; do
     [ -f "/srv/sim/$v/marker" ] || { echo "FAIL: /srv/sim/$v deleted by retention"; fail=1; }
 done
+# the planted names are not builds: retention leaves them, the symlink too
+[ -L /srv/pub/feishin-20250101-000000 ] || { echo "FAIL: symlink feishin-20250101-000000 removed"; fail=1; }
+[ -d "/srv/pub/feishin-x victim" ] || { echo "FAIL: feishin-x victim removed"; fail=1; }
+[ -d "/srv/pub/feishin-y
+victim2" ] || { echo "FAIL: feishin-y<newline>victim2 removed"; fail=1; }
 builds=$(find /srv/pub -mindepth 1 -maxdepth 1 -type d -name 'feishin-*' | grep -cxE '/srv/pub/feishin-[0-9]{8}-[0-9]{6}')
 [ "$builds" -eq 5 ] || { echo "FAIL: $builds builds kept, want 5"; fail=1; }
 for old in 20260101-000000 20260102-000000; do
