@@ -19,8 +19,8 @@ longer run.
 
 ## Using a pipeline
 
-1. Install the plugins, add the shared library and create the credentials
-   listed under [Requirements](#requirements).
+1. Install the plugins, add the shared library, create the credentials and
+   the deploy user listed under [Requirements](#requirements).
 2. Label an agent with the pipeline's label (`ryzen9` or `ALDERLAKE`), or
    change its `agent` line.
 3. Create a *Pipeline* job. Under *Definition* choose *Pipeline script from
@@ -71,6 +71,10 @@ Each pipeline keeps its settings in the file itself, mostly in the
 - Build agents need Docker with Buildx, Go, Node.js with pnpm, GNU make,
   CMake 3.13 or newer, a C++ compiler, `strip` (binutils) and `nproc` (UPX
   build), UPX, rsync, Git 2.31 or newer and SSH access to the deployment hosts.
+- The Navidrome and Feishin jobs log in to the deployment hosts as the
+  non-root user `jenkins-deploy`. It has to own the Navidrome target directory
+  and `PUBLISH_DIR`, and the web server needs read access to `PUBLISH_DIR`; no
+  root login or sudo is needed there.
 - `make setup` in the Navidrome job downloads Go modules and npm packages and
   builds golangci-lint, so that agent needs network access during the build.
 - The plugin update job skips updates that need a newer Jenkins core and fails
@@ -88,8 +92,8 @@ passed.
   Groovy's string escapes applied, and checks it with `sh -n` and, when
   installed, `shellcheck -S warning`. Needs `python3`.
 - `tests/t_feishin_retention.sh`: runs the Feishin `Publish` step in a
-  throwaway container without network, against hostile directory names and a
-  symlink, and checks that only the oldest real builds are removed. Needs
+  throwaway container without network, as the deploy user, against hostile
+  directory names and a symlink, and checks that only the oldest real builds are removed. Needs
   Docker and the image `ubuntu:24.04` (`JGT_TEST_IMAGE` picks another; it is
   never pulled).
 - `tests/t_checkout_token.sh`: runs the `docker_images` checkout step against

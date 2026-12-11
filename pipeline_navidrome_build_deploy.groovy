@@ -16,7 +16,7 @@ pipeline {
         PATH = "/usr/local/go/bin:${env.PATH}"
         GOAMD64 = 'v3'
         GOFLAGS = '-trimpath -pgo=auto'
-        DEPLOY_TARGET = 'root@router:/mnt/sda1/Music/'
+        DEPLOY_TARGET = 'jenkins-deploy@router:/mnt/sda1/Music/'
     }
 
     stages {

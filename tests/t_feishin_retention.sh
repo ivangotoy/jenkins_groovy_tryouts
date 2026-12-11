@@ -1,14 +1,15 @@
 #!/bin/sh
 # Feishin publish retention keeps the newest KEEP_BUILDS real build
 # directories and deletes nothing else: runs the real Publish step in a
-# throwaway container without network, ssh and rsync replaced by local stubs.
+# throwaway container without network, as the non-root deploy user, ssh and
+# rsync replaced by local stubs.
 # Needs docker and the image $JGT_TEST_IMAGE (default ubuntu:24.04, never pulled).
 # Usage: tests/t_feishin_retention.sh [<pipeline dir>]
 set -u
 here=$(cd "$(dirname "$0")" && pwd)
 root=${1:-$(dirname "$here")}
 image=${JGT_TEST_IMAGE:-ubuntu:24.04}
-user=root
+user=jenkins-deploy
 if ! command -v docker >/dev/null 2>&1 || ! docker image inspect "$image" >/dev/null 2>&1; then
     echo "SKIP: needs docker and the image $image"
     exit 77
