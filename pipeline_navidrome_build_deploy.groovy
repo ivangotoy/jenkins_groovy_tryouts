@@ -47,7 +47,7 @@ pipeline {
         stage('Deploy') {
             steps {
                 dir('navidrome') {
-                    sh 'rsync -az --progress navidrome "${DEPLOY_TARGET}"'
+                    sh 'rsync -az navidrome "${DEPLOY_TARGET}"'
                 }
             }
         }

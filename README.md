@@ -89,6 +89,8 @@ passed.
   local Git HTTP stubs and checks that the token reaches the source repository
   but never the target of a redirect. Needs `git`, `python3` and the local
   ports 18081-18083.
+- `tests/t_navidrome_deploy.sh`: runs the Navidrome `Deploy` step with a stub
+  `rsync` and checks that it copies only the binary, without progress output.
 
 ## License
 
