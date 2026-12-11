@@ -71,6 +71,9 @@ Each pipeline keeps its settings in the file itself, mostly in the
 - Build agents need Docker with Buildx, Go, Node.js with pnpm, GNU make,
   CMake 3.13 or newer, a C++ compiler, `strip` (binutils) and `nproc` (UPX
   build), UPX, rsync, Git 2.31 or newer and SSH access to the deployment hosts.
+- The Feishin job builds the Windows installer on Linux: electron-builder runs
+  the NSIS installer under Wine to create the uninstaller, so that agent also
+  needs `wine`.
 - The Navidrome and Feishin jobs log in to the deployment hosts as the
   non-root user `jenkins-deploy`. It has to own the Navidrome target directory
   and `PUBLISH_DIR`, and the web server needs read access to `PUBLISH_DIR`; no
