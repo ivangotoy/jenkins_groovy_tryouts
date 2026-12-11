@@ -17,6 +17,21 @@ longer run.
 | `pipeline_feishin_build_deploy.groovy` | Builds Feishin installers for Linux and Windows and publishes them to a web server, keeping the last five builds | `ryzen9` |
 | `pipeline_jenkins_plugins_update.groovy` | Pauses other jobs, waits for running builds, installs plugin updates and safe-restarts Jenkins when it installed any | `ALDERLAKE` |
 
+## Using a pipeline
+
+1. Install the plugins and create the credentials listed under
+   [Requirements](#requirements).
+2. Label an agent with the pipeline's label (`ryzen9` or `ALDERLAKE`), or
+   change its `agent` line.
+3. Create a *Pipeline* job. Under *Definition* choose *Pipeline script from
+   SCM*, Git, this repository and branch `main`, and set *Script Path* to the
+   pipeline file, for example `pipeline_feishin_build_deploy.groovy`.
+4. Change the [settings](#settings) to your hosts and registry.
+5. The plugin update job calls the Jenkins API. A job loaded from SCM runs in
+   the Groovy sandbox, so approve the signatures it asks for under
+   *Manage Jenkins » In-process Script Approval*, or paste the file into a
+   *Pipeline script* job with *Use Groovy Sandbox* off.
+
 ## Settings
 
 Each pipeline keeps its settings in the file itself, mostly in the
