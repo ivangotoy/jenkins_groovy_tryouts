@@ -1,7 +1,8 @@
 #!/bin/sh
 # Runs every check of this repository without Jenkins: the sh step check, then
-# each tests/t_*.sh. A test that lacks a tool (docker, git, python3, an image)
-# prints SKIP and exits 77; it counts as skipped, not passed.
+# each tests/t_*.sh. A test that lacks a tool (docker, git, an image) prints
+# SKIP and exits 77; it counts as skipped, not passed. Every test needs python3
+# to extract the steps and fails without it.
 # Usage: tests/run.sh [<pipeline dir>]   (default: this repository)
 set -u
 here=$(cd "$(dirname "$0")" && pwd)
