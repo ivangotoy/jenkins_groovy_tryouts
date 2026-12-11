@@ -3,8 +3,9 @@
 
 # jenkins_groovy_tryouts
 
-Declarative Jenkins pipelines that build and deploy the tools and services in
-my homelab.
+Declarative Jenkins pipelines that built and deployed the tools and services in
+my homelab. Jenkins is retired: the pipelines are kept as a reference and no
+longer run.
 
 ## Pipelines
 
@@ -15,6 +16,28 @@ my homelab.
 | `pipeline_navidrome_build_deploy.groovy` | Builds Navidrome from `master` and copies the binary to the router | `ryzen9` |
 | `pipeline_feishin_build_deploy.groovy` | Builds Feishin installers for Linux and Windows and publishes them to a web server, keeping the last five builds | `ryzen9` |
 | `pipeline_jenkins_plugins_update.groovy` | Pauses other jobs, waits for running builds, installs plugin updates and safe-restarts Jenkins when it installed any | `ALDERLAKE` |
+
+## Settings
+
+Each pipeline keeps its settings in the file itself, mostly in the
+`environment` block. Change them in your copy before the first run.
+
+| File | Setting | Meaning |
+| --- | --- | --- |
+| `pipeline_docker_images_deploy.groovy` | `services` | Containers recreated after the build: name, image, extra `docker run` flags, command |
+| | `REGISTRY` | Registry the images are pushed to and the services are pulled from |
+| | `SOURCE_REPO` | Git repository with the bake file |
+| | `BUILDER` | Buildx builder, created on the first run |
+| `pipeline_tools_build_deploy.groovy` | `Checkout` stage | Upstream repository and branch of UPX, GoReleaser and Trivy |
+| | `GOAMD64`, `GOFLAGS` | Go target level and build flags |
+| `pipeline_navidrome_build_deploy.groovy` | `Checkout` stage | Upstream repository and branch |
+| | `GOAMD64`, `GOFLAGS` | Go target level and build flags |
+| | `DEPLOY_TARGET` | rsync destination of the binary, `user@host:dir/` |
+| `pipeline_feishin_build_deploy.groovy` | `Checkout` stage | Upstream repository and branch |
+| | `PUBLISH_HOST` | SSH destination of the web server, `user@host` |
+| | `PUBLISH_DIR` | Directory the builds are published under |
+| | `KEEP_BUILDS` | Number of builds kept; older ones are removed |
+| every file | `agent { label ... }` | Agent label the pipeline runs on |
 
 ## Requirements
 
