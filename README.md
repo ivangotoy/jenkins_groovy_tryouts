@@ -78,6 +78,15 @@ passed.
 - `tests/check-sh-steps.sh`: extracts every `sh` step from the pipelines, with
   Groovy's string escapes applied, and checks it with `sh -n` and, when
   installed, `shellcheck -S warning`. Needs `python3`.
+- `tests/t_feishin_retention.sh`: runs the Feishin `Publish` step in a
+  throwaway container without network, against hostile directory names and a
+  symlink, and checks that only the oldest real builds are removed. Needs
+  Docker and the image `ubuntu:24.04` (`JGT_TEST_IMAGE` picks another; it is
+  never pulled).
+- `tests/t_checkout_token.sh`: runs the `docker_images` checkout step against
+  local Git HTTP stubs and checks that the token reaches the source repository
+  but never the target of a redirect. Needs `git`, `python3` and the local
+  ports 18081-18083.
 
 ## License
 
