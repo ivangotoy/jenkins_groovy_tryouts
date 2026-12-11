@@ -62,8 +62,10 @@ Each pipeline keeps its settings in the file itself, mostly in the
 - The plugin update job calls the Jenkins API directly, so it has to run
   unsandboxed (or with the matching script approvals).
 - Build agents need Docker with Buildx, Go, Node.js with pnpm, GNU make,
-  CMake 3.13 or newer and a C++ compiler (UPX build), UPX, rsync, Git 2.31 or
-  newer and SSH access to the deployment hosts.
+  CMake 3.13 or newer, a C++ compiler, `strip` (binutils) and `nproc` (UPX
+  build), UPX, rsync, Git 2.31 or newer and SSH access to the deployment hosts.
+- `make setup` in the Navidrome job downloads Go modules and npm packages and
+  builds golangci-lint, so that agent needs network access during the build.
 - The plugin update job skips updates that need a newer Jenkins core and fails
   when a plugin or one of its dependencies cannot be installed.
 - The tools job installs into `/usr/local/bin` with `sudo`, so the agent user
