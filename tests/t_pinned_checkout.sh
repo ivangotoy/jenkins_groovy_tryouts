@@ -12,6 +12,11 @@ for f in pipeline_tools_build_deploy.groovy pipeline_navidrome_build_deploy.groo
         echo "FAIL: $f checks out a branch head"
         fail=1
     fi
+    if [ ! -f "$root/$f" ]; then
+        echo "FAIL: $f is missing"
+        fail=1
+        continue
+    fi
     # every call, not just one per file: the tools job checks out three
     calls=$(grep -c "pinnedCheckout(" "$root/$f" || :)
     pinned=$(grep -cE "pinnedCheckout\('https://[^']+', 'v[^']+', '[0-9a-f]{40}'\)" "$root/$f" || :)
