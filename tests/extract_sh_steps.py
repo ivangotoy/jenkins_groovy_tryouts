@@ -6,8 +6,6 @@ Usage:
       write each step to <outdir>/<file>_L<line>.sh and print the paths
   extract_sh_steps.py block <file.groovy> [<stage>]
       print the first step of stage('<stage>'), or the first step in the file
-  extract_sh_steps.py env <file.groovy> <NAME>
-      print the value of a NAME = '...' line (environment block)
 
 Each step is printed the way Groovy hands it to the shell: a backslash before
 a newline joins the lines, and the escapes for newline, tab, backslash, quotes
@@ -77,22 +75,11 @@ def block(path, stage=None):
     return 1
 
 
-def env(path, name):
-    m = re.search(r"^\s*%s\s*=\s*'([^'\\]*)'\s*$" % re.escape(name), read(path), re.M)
-    if not m:
-        print("no %s = '...' in %s" % (name, path), file=sys.stderr)
-        return 1
-    print(m.group(1))
-    return 0
-
-
 def main(argv):
     if len(argv) >= 3 and argv[0] == "dump":
         return dump(argv[1], argv[2:])
     if len(argv) in (2, 3) and argv[0] == "block":
         return block(*argv[1:])
-    if len(argv) == 3 and argv[0] == "env":
-        return env(argv[1], argv[2])
     print(__doc__, file=sys.stderr)
     return 2
 
