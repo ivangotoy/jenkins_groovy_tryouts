@@ -2,13 +2,7 @@
 // them into /usr/local/bin on the build agent. UPX is built first because the
 // Go binaries are compressed with it.
 
-def checkoutTool(String name, String url, String branch) {
-    dir(name) {
-        checkout scmGit(branches: [[name: branch]],
-                        extensions: [cloneOption(depth: 1, noTags: true, shallow: true)],
-                        userRemoteConfigs: [[url: url]])
-    }
-}
+@Library('jenkins_groovy_tryouts') _
 
 pipeline {
     agent { label 'ryzen9' }
@@ -32,9 +26,9 @@ pipeline {
     stages {
         stage('Checkout') {
             parallel {
-                stage('upx')        { steps { script { checkoutTool('upx', 'https://github.com/upx/upx.git', 'devel') } } }
-                stage('goreleaser') { steps { script { checkoutTool('goreleaser', 'https://github.com/goreleaser/goreleaser.git', 'main') } } }
-                stage('trivy')      { steps { script { checkoutTool('trivy', 'https://github.com/aquasecurity/trivy.git', 'main') } } }
+                stage('upx')        { steps { dir('upx') { shallowCheckout('https://github.com/upx/upx.git', 'devel') } } }
+                stage('goreleaser') { steps { dir('goreleaser') { shallowCheckout('https://github.com/goreleaser/goreleaser.git', 'main') } } }
+                stage('trivy')      { steps { dir('trivy') { shallowCheckout('https://github.com/aquasecurity/trivy.git', 'main') } } }
             }
         }
 

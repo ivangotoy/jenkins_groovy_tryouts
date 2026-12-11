@@ -1,11 +1,7 @@
 // Builds Feishin (development branch) for Linux and Windows and publishes the
 // installers to the alder web server, keeping the five most recent builds.
 
-def shallowCheckout(String url, String branch) {
-    checkout scmGit(branches: [[name: branch]],
-                    extensions: [cloneOption(depth: 1, noTags: true, shallow: true)],
-                    userRemoteConfigs: [[url: url]])
-}
+@Library('jenkins_groovy_tryouts') _
 
 pipeline {
     agent { label 'ryzen9' }

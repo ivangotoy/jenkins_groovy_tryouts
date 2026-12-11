@@ -1,10 +1,6 @@
 // Builds Navidrome from master as an x86-64-v3 binary and installs it on the router.
 
-def shallowCheckout(String url, String branch) {
-    checkout scmGit(branches: [[name: branch]],
-                    extensions: [cloneOption(depth: 1, noTags: true, shallow: true)],
-                    userRemoteConfigs: [[url: url]])
-}
+@Library('jenkins_groovy_tryouts') _
 
 pipeline {
     agent { label 'ryzen9' }

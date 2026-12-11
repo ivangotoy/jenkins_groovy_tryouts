@@ -19,8 +19,8 @@ longer run.
 
 ## Using a pipeline
 
-1. Install the plugins and create the credentials listed under
-   [Requirements](#requirements).
+1. Install the plugins, add the shared library and create the credentials
+   listed under [Requirements](#requirements).
 2. Label an agent with the pipeline's label (`ryzen9` or `ALDERLAKE`), or
    change its `agent` line.
 3. Create a *Pipeline* job. Under *Definition* choose *Pipeline script from
@@ -56,7 +56,13 @@ Each pipeline keeps its settings in the file itself, mostly in the
 
 ## Requirements
 
-- Plugins: Pipeline, Git, Timestamper, Workspace Cleanup, Credentials Binding.
+- Plugins: Pipeline, Pipeline: Groovy Libraries, Git, Timestamper, Workspace
+  Cleanup, Credentials Binding.
+- The tools, Navidrome and Feishin jobs load their checkout step from `vars/`
+  of this repository as the shared library `jenkins_groovy_tryouts`: add it
+  under *Manage Jenkins » System » Global Untrusted Pipeline Libraries* (Modern
+  SCM, Git, this repository, default version `main`); the steps run in the
+  Groovy sandbox, so it does not need to be trusted.
 - Credentials: `gitea_jenkins_api_token` (secret text) and
   `docker_registry_digtvbg_5000_credentials` (username and password).
 - The plugin update job calls the Jenkins API directly, so it has to run
