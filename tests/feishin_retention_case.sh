@@ -19,8 +19,13 @@ for d in 20260101-000000 20260102-000000 20260103-000000 20260104-000000 2026010
     touch -d "2026-01-0$i 00:00" "/srv/pub/feishin-$d"
     i=$((i + 1))
 done
+# names another user of PUBLISH_DIR could plant, older than every build so
+# that retention reaches them: blanks, a newline, a symlink
 mkdir "/srv/pub/feishin-x victim"
+touch -d 2025-01-01 "/srv/pub/feishin-x victim"
 mkdir "/srv/pub/feishin-y
+victim2"
+touch -d 2025-01-01 "/srv/pub/feishin-y
 victim2"
 ln -s /srv/sim/victim3 /srv/pub/feishin-20250101-000000
 if [ "$user" = root ]; then
