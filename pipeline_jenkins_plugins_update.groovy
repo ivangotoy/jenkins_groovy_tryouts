@@ -102,7 +102,7 @@ pipeline {
             steps {
                 script {
                     pausedJobs = disableOtherJobs(env.JOB_NAME)
-                    echo "Paused ${pausedJobs.size()} job(s)"
+                    echo "Paused ${pausedJobs.size()} job(s)${pausedJobs ? ': ' + pausedJobs.join(', ') : ''}"
                 }
             }
         }
@@ -149,7 +149,7 @@ pipeline {
         always {
             script {
                 enableJobs(pausedJobs)
-                echo "Resumed ${pausedJobs.size()} job(s)"
+                echo "Resumed ${pausedJobs.size()} job(s)${pausedJobs ? ': ' + pausedJobs.join(', ') : ''}"
             }
         }
         success {
