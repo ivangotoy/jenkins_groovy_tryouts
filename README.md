@@ -89,7 +89,7 @@ Each pipeline keeps its settings in the file itself, mostly in the
 
 `tests/run.sh` runs every check without Jenkins and prints how many passed,
 failed and were skipped; a test that lacks a tool it needs is skipped, not
-passed.
+passed. Every test needs `python3` to extract the steps and fails without it.
 
 - `tests/check-sh-steps.sh`: extracts every `sh` step from the pipelines, with
   Groovy's string escapes applied, and checks it with `sh -n` and, when
