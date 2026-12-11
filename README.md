@@ -12,8 +12,8 @@ longer run.
 | File | What it does | Agent |
 | --- | --- | --- |
 | `pipeline_docker_images_deploy.groovy` | Builds all images from the `docker_images` repo with `docker buildx bake`, pushes them to the private registry and recreates the service containers | `ryzen9` |
-| `pipeline_tools_build_deploy.groovy` | Builds UPX, GoReleaser and Trivy from source (x86-64-v3, PGO) and installs them on the agent | `ryzen9` |
-| `pipeline_navidrome_build_deploy.groovy` | Builds Navidrome from `master` and copies the binary to the router | `ryzen9` |
+| `pipeline_tools_build_deploy.groovy` | Builds pinned releases of UPX, GoReleaser and Trivy from source (x86-64-v3, PGO) and installs them on the agent | `ryzen9` |
+| `pipeline_navidrome_build_deploy.groovy` | Builds a pinned Navidrome release and copies the binary to the router | `ryzen9` |
 | `pipeline_feishin_build_deploy.groovy` | Builds Feishin installers for Linux and Windows and publishes them to a web server, keeping the last five builds | `ryzen9` |
 | `pipeline_jenkins_plugins_update.groovy` | Pauses other jobs, waits for running builds, installs plugin updates and safe-restarts Jenkins when it installed any | `ALDERLAKE` |
 
@@ -43,12 +43,12 @@ Each pipeline keeps its settings in the file itself, mostly in the
 | | `REGISTRY` | Registry the images are pushed to and the services are pulled from |
 | | `SOURCE_REPO` | Git repository with the bake file |
 | | `BUILDER` | Buildx builder, created on the first run |
-| `pipeline_tools_build_deploy.groovy` | `Checkout` stage | Upstream repository and branch of UPX, GoReleaser and Trivy |
+| `pipeline_tools_build_deploy.groovy` | `Checkout` stage | Upstream repository, release tag and its commit of UPX, GoReleaser and Trivy |
 | | `GOAMD64`, `GOFLAGS` | Go target level and build flags |
-| `pipeline_navidrome_build_deploy.groovy` | `Checkout` stage | Upstream repository and branch |
+| `pipeline_navidrome_build_deploy.groovy` | `Checkout` stage | Upstream repository, release tag and its commit |
 | | `GOAMD64`, `GOFLAGS` | Go target level and build flags |
 | | `DEPLOY_TARGET` | rsync destination of the binary, `user@host:dir/` |
-| `pipeline_feishin_build_deploy.groovy` | `Checkout` stage | Upstream repository and branch |
+| `pipeline_feishin_build_deploy.groovy` | `Checkout` stage | Upstream repository, release tag and its commit |
 | | `PUBLISH_HOST` | SSH destination of the web server, `user@host` |
 | | `PUBLISH_DIR` | Directory the builds are published under |
 | | `KEEP_BUILDS` | Number of builds kept; older ones are removed |
@@ -58,7 +58,8 @@ Each pipeline keeps its settings in the file itself, mostly in the
 
 - Plugins: Pipeline, Pipeline: Groovy Libraries, Git, Timestamper, Workspace
   Cleanup, Credentials Binding.
-- The tools, Navidrome and Feishin jobs load their checkout step from `vars/`
+- The tools, Navidrome and Feishin jobs load their checkout step
+  (`pinnedCheckout`: one release tag, checked against its commit) from `vars/`
   of this repository as the shared library `jenkins_groovy_tryouts`: add it
   under *Manage Jenkins » System » Global Untrusted Pipeline Libraries* (Modern
   SCM, Git, this repository, default version `main`); the steps run in the
@@ -97,6 +98,9 @@ passed.
   ports 18081-18083.
 - `tests/t_navidrome_deploy.sh`: runs the Navidrome `Deploy` step with a stub
   `rsync` and checks that it copies only the binary, without progress output.
+- `tests/t_pinned_checkout.sh`: checks that every upstream checkout names a
+  release tag and its commit, and runs `pinnedCheckout` against a local
+  repository whose tag was moved. Needs `git`.
 
 ## License
 

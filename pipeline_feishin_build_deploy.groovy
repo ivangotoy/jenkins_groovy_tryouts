@@ -1,4 +1,4 @@
-// Builds Feishin (development branch) for Linux and Windows and publishes the
+// Builds a pinned Feishin release for Linux and Windows and publishes the
 // installers to the alder web server, keeping the five most recent builds.
 
 @Library('jenkins_groovy_tryouts') _
@@ -23,7 +23,7 @@ pipeline {
         stage('Checkout') {
             steps {
                 dir('feishin') {
-                    shallowCheckout('https://github.com/jeffvli/feishin.git', 'development')
+                    pinnedCheckout('https://github.com/jeffvli/feishin.git', 'v1.17.0', '5c169aca8d550032c9aa6e8e2b9f624d03d42fec')
                 }
             }
         }

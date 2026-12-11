@@ -1,4 +1,4 @@
-// Builds Navidrome from master as an x86-64-v3 binary and installs it on the router.
+// Builds a pinned Navidrome release as an x86-64-v3 binary and installs it on the router.
 
 @Library('jenkins_groovy_tryouts') _
 
@@ -23,7 +23,7 @@ pipeline {
         stage('Checkout') {
             steps {
                 dir('navidrome') {
-                    shallowCheckout('https://github.com/navidrome/navidrome.git', 'master')
+                    pinnedCheckout('https://github.com/navidrome/navidrome.git', 'v0.65.0', 'b2debbb31c4c75cfede0c9f757c1abd03de476d4')
                 }
             }
         }

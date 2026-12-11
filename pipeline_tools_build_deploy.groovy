@@ -1,4 +1,4 @@
-// Builds UPX, GoReleaser and Trivy from their default branches and installs
+// Builds pinned releases of UPX, GoReleaser and Trivy and installs
 // them into /usr/local/bin on the build agent. UPX is built first because the
 // Go binaries are compressed with it.
 
@@ -26,9 +26,9 @@ pipeline {
     stages {
         stage('Checkout') {
             parallel {
-                stage('upx')        { steps { dir('upx') { shallowCheckout('https://github.com/upx/upx.git', 'devel') } } }
-                stage('goreleaser') { steps { dir('goreleaser') { shallowCheckout('https://github.com/goreleaser/goreleaser.git', 'main') } } }
-                stage('trivy')      { steps { dir('trivy') { shallowCheckout('https://github.com/aquasecurity/trivy.git', 'main') } } }
+                stage('upx')        { steps { dir('upx') { pinnedCheckout('https://github.com/upx/upx.git', 'v5.3.1', '19d7042e774bf70860c266a5770dc2f9b6729dac') } } }
+                stage('goreleaser') { steps { dir('goreleaser') { pinnedCheckout('https://github.com/goreleaser/goreleaser.git', 'v2.20.6', '2d96a9c89438b9655b82562b95d986f40caee54c') } } }
+                stage('trivy')      { steps { dir('trivy') { pinnedCheckout('https://github.com/aquasecurity/trivy.git', 'v0.77.0', '4443afacf0ed5869ea54462418ba06d9aaecdc0d') } } }
             }
         }
 
