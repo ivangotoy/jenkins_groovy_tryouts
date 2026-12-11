@@ -105,6 +105,9 @@ passed.
 - `tests/t_pinned_checkout.sh`: checks that every upstream checkout names a
   release tag and its commit, and runs `pinnedCheckout` against a local
   repository whose tag was moved. Needs `git`.
+- `tests/t_trivy_version.sh`: runs the Trivy build step with stub `go`, `upx`
+  and `sudo` and checks that the release tag is stamped into the binary and
+  that a checkout not at a tag is refused. Needs `git`.
 
 ## License
 

@@ -62,8 +62,11 @@ pipeline {
                 stage('Trivy') {
                     steps {
                         dir('trivy') {
+                            // Trivy reports the version in app.ver ("dev" when unset), so stamp
+                            // the release tag like Trivy's own release build does.
                             sh '''
-                                go build -ldflags="-s -w" -o trivy ./cmd/trivy
+                                version=$(git describe --tags --exact-match)
+                                go build -ldflags="-s -w -X github.com/aquasecurity/trivy/pkg/version/app.ver=${version#v}" -o trivy ./cmd/trivy
                                 upx -9 -q trivy
                                 sudo install -m 0755 trivy /usr/local/bin/trivy
                             '''
