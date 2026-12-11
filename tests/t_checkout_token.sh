@@ -19,7 +19,19 @@ stub="$here/git_http_stub.py"
 python3 -I "$stub" 18082 - > "$tmp/b.log" 2>&1 & pids="$pids $!"
 python3 -I "$stub" 18081 http://localhost:18082 > "$tmp/a.log" 2>&1 & pids="$pids $!"
 python3 -I "$stub" 18083 - > "$tmp/c.log" 2>&1 & pids="$pids $!"
-sleep 1
+# Every stub has to serve (A redirecting to a live B), or the redirect case
+# passes without a redirect ever being offered.
+i=0
+until python3 -I -c 'import sys, urllib.request as u
+for p in sys.argv[1:]:
+    u.urlopen("http://127.0.0.1:%s/repo.git/HEAD" % p, timeout=2).read()' 18081 18083 2>/dev/null; do
+    i=$((i + 1))
+    if [ "$i" -ge 50 ]; then
+        echo "FAIL: the Git HTTP stubs are not serving"
+        exit 1
+    fi
+    sleep 0.1
+done
 export HOME="$tmp" GIT_CONFIG_NOSYSTEM=1 GIT_CONFIG_GLOBAL=/dev/null GIT_TERMINAL_PROMPT=0
 export GIT_TOKEN=test-token-not-real
 fail=0
