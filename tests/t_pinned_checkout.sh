@@ -12,10 +12,13 @@ for f in pipeline_tools_build_deploy.groovy pipeline_navidrome_build_deploy.groo
         echo "FAIL: $f checks out a branch head"
         fail=1
     fi
-    grep -qE "pinnedCheckout\('https://[^']+', 'v[^']+', '[0-9a-f]{40}'\)" "$root/$f" || {
-        echo "FAIL: $f has no pinnedCheckout(url, tag, commit)"
+    # every call, not just one per file: the tools job checks out three
+    calls=$(grep -c "pinnedCheckout(" "$root/$f" || :)
+    pinned=$(grep -cE "pinnedCheckout\('https://[^']+', 'v[^']+', '[0-9a-f]{40}'\)" "$root/$f" || :)
+    if [ "$calls" -eq 0 ] || [ "$pinned" -ne "$calls" ]; then
+        echo "FAIL: $f: $pinned of $calls checkouts are pinnedCheckout(url, tag, commit)"
         fail=1
-    }
+    fi
 done
 if ! command -v git >/dev/null 2>&1; then
     echo "SKIP: the pinnedCheckout run needs git"
